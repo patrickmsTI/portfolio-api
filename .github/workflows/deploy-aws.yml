@@ -48,6 +48,6 @@ jobs:
               \"docker pull ${{ env.AWS_ACCOUNT_ID }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com/${{ env.ECR_REPO }}:${{ env.IMAGE_TAG }}\",
               \"docker stop portfolio-api || true\",
               \"docker rm portfolio-api || true\",
-              \"docker run -d --name portfolio-api -p 80:8080 -e AWS_REGION=${{ env.AWS_REGION }} ${{ env.AWS_ACCOUNT_ID }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com/${{ env.ECR_REPO }}:${{ env.IMAGE_TAG }}\"
+              \"docker run -d --name portfolio-api -p 80:8080 -e AWS_REGION=${{ env.AWS_REGION }} -e ConnectionStrings__PortfolioAPIDb=${{ secrets.CONNECTION_STRING }} ${{ env.AWS_ACCOUNT_ID }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com/${{ env.ECR_REPO }}:${{ env.IMAGE_TAG }}\"
             ]" \
             --output text
